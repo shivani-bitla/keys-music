@@ -39,26 +39,38 @@ src/
     speedScale.ts           slider position <-> playback rate (log scale, detents)
     speedRamp.ts            glides playbackRate toward a target
     seekScheduler.ts        coalesces seeks so rapid steps never stutter
-    stepper.ts              hold-to-repeat timing and acceleration
+    stepper.ts              step sizes, hold-to-repeat timing and acceleration
     queue.ts                queue reducer
-    format.ts               time formatting
+    format.ts               time formatting, natural sort
     drive/
       folderId.ts           parse a folder URL or id
       driveApi.ts           list media files in a folder
       googleAuth.ts         Google Identity Services token client
       streamWorker.ts       register the service worker, answer token requests
     local/localFiles.ts     turn a picked local folder into MediaItems
+  player/
+    PlayerController.ts     owns the <video>, SeekScheduler and SpeedRamp; a tiny
+                            external store React reads with useSyncExternalStore
   hooks/
-    useMediaState.ts        currentTime, duration, paused, buffered from media events
-    usePlayer.ts            wires element + scheduler + ramp; the one API controls use
-    useHoldRepeat.ts        pointer hold -> repeated actions via stepper.ts
+    useHoldRepeat.ts        pointer/keyboard hold -> repeated actions
     useKeyboardShortcuts.ts
     useMediaSession.ts      OS media keys, lock screen controls
+    usePersistentState.ts   localStorage-backed state (step size, recents)
   components/
-    SourceBar/  PlayerStage/  ControlBar/  QueuePanel/
+    SourceBar, PlayerStage, ControlBar, Timeline, SpeedSlider, StepButton,
+    QueuePanel, ShortcutsOverlay, Icons
 public/
   sw.js                     the streaming service worker
 ```
+
+### Rendering strategy
+
+React renders coarse state only: paused, duration, target speed, volume, errors.
+These come from `PlayerController` through `useSyncExternalStore`. The playhead,
+buffered bar and current time are drawn by the `Timeline`'s own animation-frame loop,
+which reads `player.getTime()` and writes `transform` and `textContent` directly.
+`timeupdate` fires only about four times a second, so a playhead driven by it looks
+choppy. Re-rendering React at 60 fps would work, but it's wasted work.
 
 The rule: anything with a formula or timing lives in `lib/` as a pure function or a small
 class with an injectable clock, so it can be tested without a browser.

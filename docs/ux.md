@@ -58,4 +58,16 @@ starting a lecture without asking is rude). Press play.
 
 ## Screenshots
 
-Added after the build, using test media only.
+Test media only (generated test pattern and tones; the Drive run used mocked Drive responses).
+
+**Drive folder, video playing**
+
+![Video from a Drive folder](screenshots/drive-video.png)
+
+**Audio track**
+
+![Audio artwork card](screenshots/audio.png)
+
+**Phone**
+
+<img src="screenshots/phone.png" alt="Phone layout" width="300">

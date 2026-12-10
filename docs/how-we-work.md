@@ -37,3 +37,7 @@ Things unit tests can't cover:
 | 2026-12-10 | Chose a service worker for Drive streaming. | `<video>` can't send auth headers and Drive rejects tokens in URLs; downloading whole files breaks seeking and start time. |
 | 2026-12-10 | Chose `drive.readonly` over `drive.file` + Picker. | Only `drive.readonly` can list a folder; fine in Testing mode. Picker kept as the public-launch path. |
 | 2026-12-10 | Speed range 0.25x to 4x on a log scale. | Firefox mutes outside it; log scale centres 1x and makes equal distances equal ratios. |
+| 2026-12-10 | Built the app: pure logic in `src/lib`, `PlayerController` as an external store, custom sliders and step buttons. 63 unit and component tests. | |
+| 2026-12-10 | Drove the production build in Chrome with Playwright: local folder, steps (5 clicks = 25.2 s), hold-to-scrub, speed drag to 2.0x with glide, keys. | Checked "smooth" in a real browser, not just jsdom. |
+| 2026-12-10 | Tested the Drive path with stubbed sign-in and routed `googleapis.com`: worker sent `Bearer` + `Range`, Drive-style 206 responses played, seeks made new range requests. | Proves the streaming design without real credentials. |
+| 2026-12-10 | Fixed audio card overflowing the control bar on phones. | Found in the 390 px screenshot. |
